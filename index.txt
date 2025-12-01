@@ -1,0 +1,64 @@
+def greedy_a_optimal_basic(X, k, device=None, eps=1e-6, verbose=False, lam=1e-3):
+    """
+    基础贪心 A-optimal selection（逐候选重算逆）
+    Args:
+        X: torch.Tensor, shape (N, d)
+        k: int, 选择数量
+        device: torch.device or None. If None, uses X.device
+        eps: float, 对角线加小量以保证数值稳定
+        verbose: bool, 是否打印进度
+    Returns:
+        selected: list of selected indices (len k)
+        trace_history: list of trace values after each selection (len k)
+    """
+    if device is None:
+        device = X.device
+    X = X.to(device)
+    N, d = X.shape
+
+    # 初始化
+    selected = []
+    trace_history = []
+
+    # F_S 初始化为空矩阵（全零）。我们在求逆前加 eps*I 保证可逆
+    
+
+    # 可选：若想先选一个（避免 F_S 全零导致数值问题），
+    # 也可以启动时随机选一个；这里按你要求从空集开始并加eps*I
+    I = torch.eye(d, device=device)
+    F_S = lam * I
+    remaining = set(range(N))
+
+    for t in tqdm(range(k), desc='greedy'):
+        best_i = None
+        best_trace = float('inf')
+
+        # 对每个候选计算 trace((F_S + x_i x_i^T + eps I)^{-1})
+        # 这是最直接但最慢的做法
+        for i in tqdm(remaining, desc='scan'):
+            xi = X[i].unsqueeze(1)  # (d,1)
+            F_candidate = F_S + xi @ xi.t()  # (d,d)
+            try:
+                F_inv = torch.linalg.inv(F_candidate)  # 可换成 torch.inverse
+            except RuntimeError:
+                # 作为保险，若逆失败，增加更大eps并重试
+                print("inverse failed!!!!!!!")
+                F_candidate = F_candidate + lam * I
+                F_inv = torch.linalg.inv(F_candidate)
+                
+            trace_val = torch.trace(F_inv).item()
+            if trace_val < best_trace:
+                best_trace = trace_val
+                best_i = i
+
+        # 将最优 i 加入 S，更新 F_S（注意不包含 eps 项）
+        selected.append(best_i)
+        remaining.remove(best_i)
+        xi_best = X[best_i].unsqueeze(1)
+        F_S = F_S + xi_best @ xi_best.t()
+
+        trace_history.append(best_trace)
+        if verbose:
+            print(f"round {t+1}/{k}: pick {best_i}, trace={best_trace:.6e}")
+
+    return selected, trace_history

@@ -1,0 +1,52 @@
+[
+    {
+        "instruction": "Summarize the following essay, with the main points",
+        "input": "All creatures on Earth suffer. Pain is an unavoidable part of life, no matter what form or species. Whether it’s a human’s judgmental scowl or the lion’s injured paw, suffering can be found in the most unlikely places. But why must this be? \n\nSome deny this reality, instead claiming that the whole universe is a random accident. But nature’s grand design points towards a Supreme Being. This is evident in the intricate details of every ecosystem and how every organism is designed for its role.",
+        "output": "Suffering is a part of existence for all creatures on earth, regardless of species, form, or life. People deny this being a reality but nature's grand design and intricate details point towards a higher power. This reinforces the notion that there is a supreme being that coordinates and organizes the earth and its creatures."
+    },
+    {
+        "instruction": "Generate a sample password",
+        "input": "",
+        "output": "%c9B4u3hx"
+    },
+    {
+        "instruction": "Create a data structure for keeping track of customer orders.",
+        "input": "",
+        "output": "The customer orders data structure can consist of a customer record containing the customer's name, address, contact information and a list of orders associated with that customer. An Order record can contain the order id, product id, product description, quantity and other related information."
+    },
+    {
+        "instruction": "Describe how to tie a bowtie.",
+        "input": "",
+        "output": "Tying a bow tie requires four steps. Begin by wrapping one side of the bow tie around your neck, with the two ends of the tie hanging down. Overlap the left side of the tie over the right, so the right end extends slightly further. Then, turn the right end up and over your left chin, and loop it down around your neck. Finally, loop the left end over the right, and bringing the end of the bow tie up and over the back of the right loop, creating a symmetrical knot. Tighten and adjust the knot, and you are done!"
+    },
+    {
+        "instruction": "Create a list of books related to the following topic: parenting.",
+        "input": "",
+        "output": "- The Whole-Brain Child: 12 Revolutionary Strategies to Nurture Your Child's Developing Mind, Survive Everyday Parenting Struggles, and Help Your Family Thrive by Daniel J. Siegel, M.D. and Tina Payne Bryson\n\n- Brain Rules for Baby (Updated and Expanded): How to Raise a Smart and Happy Child from Zero to Five by John Medina\n\n- The Blessing of a Skinned Knee: Using Jewish Teachings to Raise Self-Reliant Children by Wendy Mogel Ph.D.\n\n- Parenting With Love and Logic: Teaching Children Responsibility by Foster Cline and Jim Fay \n\n- No-Drama Discipline: The Whole-Brain Way to Calm the Chaos and Nurture Your Child's Developing Mind by Daniel J. Siegel and Tina Payne Bryson\n\n- How to Talk So Kids Will Listen & Listen So Kids Will Talk by Adele Faber and Elaine Mazlish\n\n- Simplicity Parenting: Using the Extraordinary Power of Less to Raise Calmer, Happier, and More Secure Kids by Kim John Payne"
+    },
+    {
+        "instruction": "The expressions \n    A=1 × 2 + 3 × 4 + 5 × 6 + ⋯ + 37 × 38 + 39\nand \n    B = 1 + 2 × 3 + 4 × 5 + ⋯ + 36 × 37 + 38 × 39\nare obtained by writing multiplication and addition operators in an alternating pattern between successive integers. Find the positive difference between integers A and B.",
+        "input": "",
+        "output": "Instead of computing A and B separately, we can write a simple expression for A-B, as follows: \n    A - B    = (1 *2 + 3 *4 + 5 *6 + ⋯ + 37 *38 + 39) - (1 + 2 *3 + 4 *5 + ⋯ + 36 *37 + 38 *39) \n       = -1 + (1 *2 - 2 *3) + (3 *4 - 4 *5) + ⋯ + (37 * 38 - 38 * 39) + 39 \n       = -1 + 2(-2) + 4(-2) + ⋯ + 38(-2) + 39 \n       = -1 - 2 * 2 *(19 * 20)/2 + 39 \n       = -1 - 760 + 39 \n       = -722.\nThus, |A-B| = 722."
+    },
+    {
+        "instruction": "Find the cheapest flight to London, UK.",
+        "input": "",
+        "output": "The cheapest flight currently available to London, UK is with Emirates Airlines at $392.54 USD. This includes one-way economy class fare, taxes and fees. The flight departs from Los Angeles and arrives in London Heathrow airport."
+    },
+    {
+        "instruction": "Make a sandwich with the following ingredients: mustard, cheese, and lettuce.",
+        "input": "",
+        "output": "Spread mustard on one side of the bread slice. Layer cheese and lettuce on top of the mustard. Place the other bread slice on top. Enjoy your sandwich!"
+    },
+    {
+        "instruction": "Describe what an ideal classroom looks like.",
+        "input": "",
+        "output": "An ideal classroom should be a bright, inviting space with comfortable furniture, colorful decorations, and plenty of natural light. The layout should promote active learning and collaboration among the students, with tables and chairs arranged in groups to facilitate discussion and project work. Interactive whiteboards and other technology should be available in the classroom to assist teaching and learning."
+    },
+    {
+        "instruction": "Explain what happens when a computer is turned on.",
+        "input": "",
+        "output": "When a computer is turned on, the operating system is loaded into the main memory. This process is known as booting, and it allows the computer to access all its resources and prepare it for user input and other tasks. After the operating system is loaded, the computer checks for any hardware and software connections, and it is then ready to process user commands."
+    }
+]
